@@ -1086,12 +1086,39 @@
       });
 
       let currentAudioUrl = null;
+      let hasDefaultTrack = window.location.protocol.startsWith('http');
+      let audioUserPaused = false;
+
+      if (hasDefaultTrack) {
+        bgAudio.src = 'music.mp3';
+        bgAudio.addEventListener('error', () => {
+          if (!currentAudioUrl) {
+            hasDefaultTrack = false;
+            bgAudio.removeAttribute('src');
+          }
+        });
+      }
 
       function setAudioState(playing) {
         state.audioPlaying = playing;
         audioBtn.textContent = playing ? 'Audio: On' : 'Audio: Off';
         audioBtn.classList.toggle('active', playing);
       }
+
+      function tryAutoStartAudio() {
+        if (!hasDefaultTrack || state.audioPlaying || audioUserPaused || currentAudioUrl) return;
+        if (!bgAudio.src) bgAudio.src = 'music.mp3';
+        bgAudio.play().then(() => {
+          setAudioState(true);
+        }).catch(() => {
+          // Will retry on next user gesture if blocked
+        });
+      }
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.target === audioBtn || e.target === loadAudioBtn) return;
+        tryAutoStartAudio();
+      }, { passive: true });
 
       loadAudioBtn.addEventListener('click', () => {
         audioFileInput.click();
@@ -1105,6 +1132,7 @@
         }
         currentAudioUrl = URL.createObjectURL(file);
         bgAudio.src = currentAudioUrl;
+        audioUserPaused = false;
         loadAudioBtn.textContent = 'Change MP3';
         loadAudioBtn.title = file.name;
         bgAudio.play().then(() => {
@@ -1116,13 +1144,19 @@
 
       audioBtn.addEventListener('click', () => {
         if (!bgAudio.src) {
-          audioFileInput.click();
-          return;
+          if (hasDefaultTrack) {
+            bgAudio.src = 'music.mp3';
+          } else {
+            audioFileInput.click();
+            return;
+          }
         }
         if (state.audioPlaying) {
+          audioUserPaused = true;
           bgAudio.pause();
           setAudioState(false);
         } else {
+          audioUserPaused = false;
           bgAudio.play().then(() => {
             setAudioState(true);
           }).catch(() => {
