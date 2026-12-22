@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D ASCII Christmas Tree</title>
+  <title>Merry Christmas🎄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,700&display=swap" rel="stylesheet">
@@ -51,22 +51,9 @@
       cursor: grabbing;
     }
 
-    .top-bar {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 10;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
     .merry-christmas {
       position: fixed;
-      top: 56px;
+      top: 24px;
       left: 50%;
       transform: translateX(-50%);
       margin: 0;
@@ -243,226 +230,12 @@
       outline: 2px solid #ffffff;
       outline-offset: 2px;
     }
-
-    .title-pill {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--hud-bg);
-      border: 1px solid var(--hud-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .title-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
-      animation: pulse 2s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.7; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .title-text {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-    }
-
-    .hint-text {
-      font-size: 12px;
-      color: var(--muted);
-      display: none;
-    }
-
-    @media (min-width: 640px) {
-      .hint-text {
-        display: inline;
-      }
-    }
-
-    .hud-toggle-btn {
-      pointer-events: auto;
-      font: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink);
-      background: var(--hud-bg);
-      border: 1px solid var(--hud-border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .hud-toggle-btn:hover {
-      background: rgba(25, 35, 65, 0.85);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .hud-toggle-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .control-dock {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(94vw, 760px);
-      background: var(--hud-bg);
-      border: 1px solid var(--hud-border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px 18px;
-      z-index: 10;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .hud-hidden .control-dock {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-50%) translateY(16px);
-    }
-
-    .hud-hidden .title-pill {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-10px);
-    }
-
-    .control-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .control-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .btn {
-      font: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 7px 12px;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .btn.active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--accent);
-      color: #e0f2fe;
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 88px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border: none;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
-      cursor: pointer;
-    }
-
-    select {
-      font: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      outline: none;
-    }
-
-    select option {
-      background: #0f172a;
-      color: #f8fafc;
-    }
-
-    select:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
   </style>
 </head>
 <body>
   <canvas id="ascii-canvas" aria-label="Interactive 3D ASCII Christmas Tree Animation"></canvas>
   <h1 class="merry-christmas">Merry Christmas</h1>
-  <audio id="bg-audio" loop></audio>
+  <audio id="bg-audio" src="music.mp3" loop preload="auto"></audio>
 
   <div id="gift-overlay" class="gift-overlay" role="dialog" aria-modal="true" aria-label="Christmas Gift">
     <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Tap to open your Christmas gift">
@@ -488,67 +261,11 @@
     </div>
   </div>
 
-  <header class="top-bar">
-    <div class="title-pill">
-      <span class="title-dot" aria-hidden="true"></span>
-      <span class="title-text">3D ASCII Tree</span>
-      <span class="hint-text">· Tap for fireworks &amp; gift · Drag to tilt · Scroll to zoom · H to hide UI</span>
-    </div>
-    <button id="toggle-hud-btn" class="hud-toggle-btn" type="button" aria-label="Toggle controls visibility">
-      Hide UI
-    </button>
-  </header>
-
-  <nav class="control-dock" aria-label="Animation controls">
-    <div class="control-group">
-      <button id="play-btn" class="btn active" type="button">Pause</button>
-      <button id="reset-btn" class="btn" type="button">Reset View</button>
-    </div>
-
-    <div class="control-group">
-      <label class="control-label" for="speed-slider">Spin</label>
-      <input id="speed-slider" type="range" min="0" max="2.5" step="0.05" value="0.35">
-    </div>
-
-    <div class="control-group">
-      <label class="control-label" for="snow-slider">Snow</label>
-      <input id="snow-slider" type="range" min="0" max="260" step="10" value="110">
-    </div>
-
-    <div class="control-group">
-      <label class="control-label" for="theme-select">Theme</label>
-      <select id="theme-select">
-        <option value="classic">Classic Festive</option>
-        <option value="neon">Cyber Neon</option>
-        <option value="frost">Frosty Winter</option>
-        <option value="gold">Golden Warmth</option>
-      </select>
-    </div>
-
-    <div class="control-group">
-      <button id="glow-btn" class="btn active" type="button">Glow: On</button>
-      <button id="audio-btn" class="btn" type="button">Audio: Off</button>
-      <button id="load-audio-btn" class="btn" type="button">Load MP3</button>
-      <input id="audio-file-input" type="file" accept="audio/*,.mp3" style="display:none">
-    </div>
-  </nav>
-
   <script>
     (() => {
       const canvas = document.getElementById('ascii-canvas');
       const ctx = canvas.getContext('2d');
-
-      const playBtn = document.getElementById('play-btn');
-      const resetBtn = document.getElementById('reset-btn');
-      const speedSlider = document.getElementById('speed-slider');
-      const snowSlider = document.getElementById('snow-slider');
-      const themeSelect = document.getElementById('theme-select');
-      const glowBtn = document.getElementById('glow-btn');
-      const audioBtn = document.getElementById('audio-btn');
-      const loadAudioBtn = document.getElementById('load-audio-btn');
-      const audioFileInput = document.getElementById('audio-file-input');
       const bgAudio = document.getElementById('bg-audio');
-      const toggleHudBtn = document.getElementById('toggle-hud-btn');
 
       const giftOverlay = document.getElementById('gift-overlay');
       const giftBoxBtn = document.getElementById('gift-box-btn');
@@ -1051,135 +768,17 @@
         state.targetZoom = Math.max(0.6, Math.min(1.85, state.targetZoom - e.deltaY * 0.001));
       }, { passive: false });
 
-      // UI Controls
-      playBtn.addEventListener('click', () => {
-        state.playing = !state.playing;
-        playBtn.textContent = state.playing ? 'Pause' : 'Play';
-        playBtn.classList.toggle('active', state.playing);
-      });
-
-      resetBtn.addEventListener('click', () => {
-        state.targetTiltX = 0.14;
-        state.targetZoom = 1.0;
-        state.velY = 0;
-      });
-
-      speedSlider.addEventListener('input', (e) => {
-        state.speed = parseFloat(e.target.value);
-      });
-
-      snowSlider.addEventListener('input', (e) => {
-        state.snowCount = parseInt(e.target.value, 10);
-        syncSnowflakes(state.snowCount);
-      });
-
-      themeSelect.addEventListener('change', (e) => {
-        state.theme = e.target.value;
-        const t = THEMES[state.theme];
-        document.body.style.background = `radial-gradient(circle at 50% 45%, ${t.bgMid} 0%, ${t.bgTop} 55%, ${t.bgBot} 100%)`;
-      });
-
-      glowBtn.addEventListener('click', () => {
-        state.glow = !state.glow;
-        glowBtn.textContent = state.glow ? 'Glow: On' : 'Glow: Off';
-        glowBtn.classList.toggle('active', state.glow);
-      });
-
-      let currentAudioUrl = null;
-      let hasDefaultTrack = window.location.protocol.startsWith('http');
-      let audioUserPaused = false;
-
-      if (hasDefaultTrack) {
-        bgAudio.src = 'music.mp3';
-        bgAudio.addEventListener('error', () => {
-          if (!currentAudioUrl) {
-            hasDefaultTrack = false;
-            bgAudio.removeAttribute('src');
-          }
-        });
-      }
-
-      function setAudioState(playing) {
-        state.audioPlaying = playing;
-        audioBtn.textContent = playing ? 'Audio: On' : 'Audio: Off';
-        audioBtn.classList.toggle('active', playing);
-      }
-
-      function tryAutoStartAudio() {
-        if (!hasDefaultTrack || state.audioPlaying || audioUserPaused || currentAudioUrl) return;
-        if (!bgAudio.src) bgAudio.src = 'music.mp3';
+      // Auto-start music.mp3 on first tap/click anywhere (satisfies mobile & desktop autoplay rules)
+      let audioStarted = false;
+      function tryStartAudio() {
+        if (audioStarted) return;
         bgAudio.play().then(() => {
-          setAudioState(true);
+          audioStarted = true;
         }).catch(() => {
-          // Will retry on next user gesture if blocked
+          // Will retry on next user tap if blocked
         });
       }
-
-      window.addEventListener('pointerdown', (e) => {
-        if (e.target === audioBtn || e.target === loadAudioBtn) return;
-        tryAutoStartAudio();
-      }, { passive: true });
-
-      loadAudioBtn.addEventListener('click', () => {
-        audioFileInput.click();
-      });
-
-      audioFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        if (currentAudioUrl) {
-          URL.revokeObjectURL(currentAudioUrl);
-        }
-        currentAudioUrl = URL.createObjectURL(file);
-        bgAudio.src = currentAudioUrl;
-        audioUserPaused = false;
-        loadAudioBtn.textContent = 'Change MP3';
-        loadAudioBtn.title = file.name;
-        bgAudio.play().then(() => {
-          setAudioState(true);
-        }).catch(() => {
-          setAudioState(false);
-        });
-      });
-
-      audioBtn.addEventListener('click', () => {
-        if (!bgAudio.src) {
-          if (hasDefaultTrack) {
-            bgAudio.src = 'music.mp3';
-          } else {
-            audioFileInput.click();
-            return;
-          }
-        }
-        if (state.audioPlaying) {
-          audioUserPaused = true;
-          bgAudio.pause();
-          setAudioState(false);
-        } else {
-          audioUserPaused = false;
-          bgAudio.play().then(() => {
-            setAudioState(true);
-          }).catch(() => {
-            setAudioState(false);
-          });
-        }
-      });
-
-      function toggleHud() {
-        state.hudHidden = !state.hudHidden;
-        document.body.classList.toggle('hud-hidden', state.hudHidden);
-        toggleHudBtn.textContent = state.hudHidden ? 'Show UI' : 'Hide UI';
-      }
-
-      toggleHudBtn.addEventListener('click', toggleHud);
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'h' || e.key === 'H') {
-          toggleHud();
-        } else if (e.key === ' ') {
-          e.preventDefault();
-          playBtn.click();
-        }
-      });
+      window.addEventListener('pointerdown', tryStartAudio, { passive: true });
 
       // Buffers
       let charBuf = [];
